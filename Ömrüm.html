@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sənə Bir Sürprizim Var! ❤️</title>
+  <style>
+    body {
+      background-color: #ffeef2;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(255, 182, 193, 0.5);
+      text-align: center;
+      max-width: 400px;
+      width: 100%;
+    }
+    h1 { color: #d63384; font-size: 24px; }
+    .btn-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    button {
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn-yes { background-color: #28a745; color: white; }
+    .btn-no { background-color: #dc3545; color: white; }
+    .hidden { display: none !important; }
+
+    .gift-box {
+      background: #fff0f5;
+      border: 2px dashed #ff69b4;
+      padding: 20px;
+      border-radius: 15px;
+      cursor: pointer;
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #d63384;
+    }
+
+    .letter {
+      background: #fff8dc;
+      border: 1px solid #e6dbb8;
+      padding: 25px;
+      border-radius: 15px;
+      margin-top: 20px;
+      text-align: center;
+      color: #4a4a4a;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+    }
+    .letter h2 {
+      color: #d63384;
+      margin-bottom: 10px;
+    }
+    .letter p {
+      font-size: 18px;
+      font-weight: 500;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="questionCard">
+    <div style="font-size: 50px;">🐱</div>
+    <h1 id="questionText">Məni çox isdəyirsən? ❤️</h1>
+    <div class="btn-container">
+      <button class="btn-yes" id="yesBtn" onclick="acceptLove()">HƏ</button>
+      <button class="btn-no" id="noBtn" onclick="rejectLove()">YOX</button>
+    </div>
+  </div>
+
+  <div class="card hidden" id="giftCard">
+    <div style="font-size: 50px;">🥰</div>
+    <h1>Bilirdim hə deyəcəksən! ❤️</h1>
+    <p>Sənə özəl bir hədiyyəm var, hədiyyə üçün bu butona bas:</p>
+
+    <div class="gift-box" id="giftBox" onclick="openGift()">
+      🎁 HƏDİYYƏ QUTUSU
+    </div>
+
+    <div class="letter hidden" id="letterNote">
+      <h2>Ömrüm❤️</h2>
+      <p>Məryəm səni çox isdəyirəm.
+Xaiş edirəm, bizə gəl.
+Səndən ötrü darıxmışam.
+Səni çox isdəyirəm ömrüm💅😝.</p>
+    </div>
+  </div>
+
+  <script>
+    let noClickCount = 0;
+    const messages = [
+      "Əminsən? 🥺",
+      "Bir də düşün... 💔",
+      "Ciddi ola bilməzsən! 🙈",
+      "Tezdən yoxla! 😭",
+      "Son şansın idi! 😁"
+    ];
+
+    function rejectLove() {
+      const yesBtn = document.getElementById('yesBtn');
+      const noBtn = document.getElementById('noBtn');
+      const questionText = document.getElementById('questionText');
+
+      noClickCount++;
+
+      let currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+      yesBtn.style.fontSize = (currentSize + 8) + 'px';
+      yesBtn.style.padding = (12 + noClickCount * 3) + 'px ' + (24 + noClickCount * 6) + 'px';
+
+      if (noClickCount < 5) {
+        questionText.innerText = messages[noClickCount - 1];
+      } else {
+        noBtn.classList.add('hidden');
+        questionText.innerText = "Artığ ancağ hə deyə bilərsən! 😉";
+      }
+    }
+
+    function acceptLove() {
+      document.getElementById('questionCard').classList.add('hidden');
+      document.getElementById('giftCard').classList.remove('hidden');
+    }
+
+    function openGift() {
+      document.getElementById('giftBox').style.display = 'none';
+      document.getElementById('letterNote').classList.remove('hidden');
+    }
+  </script>
+
+</body>
+  </html>
+  
